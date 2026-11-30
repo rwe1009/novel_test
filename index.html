@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Жанна: Последняя колбаса</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-light" viewBox="0 0 200 200"><g transform="rotate(-35 100 100)"><rect x="28" y="82" width="100" height="36" rx="9" fill="#3a3f46"/><path d="M124 80 L170 68 L170 132 L124 120Z" fill="#555c66"/><ellipse cx="170" cy="100" rx="9" ry="32" fill="#ffe9a8"/><rect x="62" y="76" width="26" height="8" rx="3" fill="#d8683a"/><path d="M44 84v32M54 84v32M104 84v32M114 84v32" stroke="#23272c" stroke-width="4"/></g></symbol>
+  <symbol id="i-paper" viewBox="0 0 200 200"><g transform="rotate(7 100 100)"><path d="M48 26h86l22 22v126H48Z" fill="#e9dfc3"/><path d="M134 26v22h22Z" fill="#c9bd9c"/><path d="M64 62h60M64 80h76M64 98h44M64 134h70M64 152h50" stroke="#6a6150" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 7 22 6 9 8"/><path d="M64 116h66" stroke="#4a4235" stroke-width="7"/><path d="M62 124q34 6 72-2" fill="none" stroke="#b4432f" stroke-width="4"/></g></symbol>
+  <symbol id="i-drive" viewBox="0 0 200 200"><g transform="rotate(22 100 100)"><rect x="42" y="80" width="86" height="42" rx="9" fill="#3a3f46"/><rect x="128" y="86" width="34" height="30" fill="#b9bec6"/><path d="M138 94h8v6h-8zM150 94h8v6h-8z" fill="#555c66"/><circle class="led" cx="62" cy="101" r="8" fill="#52ff7a"/></g></symbol>
+  <symbol id="i-mop" viewBox="0 0 200 200"><path d="M46 172 132 52" stroke="#a9784a" stroke-width="12" stroke-linecap="round"/><path d="M118 40l34 24M134 48c14-24 30-14 40-2M138 56c26-4 34 14 34 28M132 54c8-30-10-36-26-34M130 46c-4-22 10-30 28-28" stroke="#b9b6ad" stroke-width="9" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+<main id="stage">
+  <section id="game">
+    <div id="world">
+      <div id="bgs"></div>
+      <div id="graffiti">ЖАННА, УБЕРИ<br>СВОЮ КОЛБАСУ</div>
+      <div id="sprites"></div>
+      <div id="desk">
+        <div class="wood"></div>
+        <button data-item="light" aria-label="Фонарик"><svg><use href="#i-light"/></svg><span>Фонарик</span></button>
+        <button data-item="paper" aria-label="Листок"><svg><use href="#i-paper"/></svg><span>Листок</span></button>
+        <button data-item="drive" aria-label="Флешка"><svg><use href="#i-drive"/></svg><span>Флешка</span></button>
+      </div>
+    </div>
+    <div id="grade"></div>
+    <canvas id="particles" width="1920" height="1080"></canvas>
+    <div id="vignette"></div>
+    <div id="lamps"></div>
+    <div id="beam"></div>
+    <div id="effects"></div>
+    <div id="flash"></div>
+    <div id="intro"><img alt=""><div class="info"><b></b><em></em><p></p></div></div>
+    <div id="textbox">
+      <div id="speaker"></div>
+      <div id="text"></div>
+      <button id="next" data-act="next">Далее <i></i></button>
+    </div>
+    <div id="choices"></div>
+    <nav id="bar">
+      <button data-act="voice" id="btnVoice">Озвучка</button>
+      <button data-act="history">История</button>
+      <button data-act="skip" id="btnSkip">Пропуск</button>
+      <button data-act="auto" id="btnAuto">Авто</button>
+      <button data-act="save">Сохранить</button>
+      <button data-act="load">Загрузить</button>
+      <button data-act="settings">Настройки</button>
+      <button data-act="full">Весь экран</button>
+      <button data-act="restart">Заново</button>
+      <button data-act="menu">Меню</button>
+    </nav>
+    <div id="bag"></div>
+    <div id="notify"></div>
+    <div id="card"><b></b><span></span></div>
+  </section>
+
+  <section id="menu" class="screen">
+    <div class="art"></div>
+    <div class="menuBox">
+      <p class="kicker">Визуальная новелла · Глава 1</p>
+      <h1>Жанна<em>Последняя колбаса</em></h1>
+      <button data-act="start">Начать игру</button>
+      <button data-act="continue" id="btnContinue">Продолжить</button>
+      <button data-act="load">Загрузить</button>
+      <button data-act="settings">Настройки</button>
+      <button data-act="full">Весь экран</button>
+    </div>
+  </section>
+
+  <section id="end" class="screen hidden">
+    <p class="kicker">Конец первой главы</p>
+    <h2>Колбаса ещё не сказала<br>последнего слова</h2>
+    <button data-act="restart">Пройти главу заново</button>
+    <button data-act="menu">В главное меню</button>
+  </section>
+
+  <div id="modal" class="hidden">
+    <div class="panel">
+      <header><h3 id="modalTitle"></h3><button data-act="close">Закрыть</button></header>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <div id="splash"><span>Нажмите, чтобы начать</span><small>Лучше со звуком</small></div>
+</main>
+<script src="story.js"></script>
+<script src="voice.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
